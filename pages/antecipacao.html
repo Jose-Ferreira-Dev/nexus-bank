@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <title>Antecipação de Recebíveis - Nexus Bank</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/pages/antecipacao.css">
+    <link rel="stylesheet" href="/assets/css/base/global.css">
+    <link rel="stylesheet" href="/assets/css/base/resets.css">
+    <link rel="stylesheet" href="/assets/css/layout/header.css">
+    <link rel="stylesheet" href="/assets/css/layout/menu.css">
+    <link rel="stylesheet" href="/assets/css/layout/footer.css">
+</head>
+
+<body>
+
+    <div class="logo-container">
+        <img src="/assets/img/nexusBank-Black.jpg" alt="Nexus Bank Logo" class="logo-img">
+    </div>
+
+    <button id="toggleMenu" class="btn-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <aside class="menu-lateral" id="menuLateral">
+        <nav>
+            <ul>
+                <li><a href="/home.html"><i class="fas fa-home"></i> Página Inicial</a></li>
+                <li><a href="emprestimos.html"><i class="fas fa-wallet"></i> Empréstimos</a></li>
+                <li><a href="financiamentos.html"><i class="fas fa-hand-holding-usd"></i> Financiamentos</a></li>
+                <li><a href="antecipacao.html"><i class="fas fa-money-bill-wave"></i> Antecipação</a></li>
+                <li><a href="seja-cliente.html"><i class="fas fa-user-plus"></i> Seja nosso cliente</a></li>
+                <li><a href="sobre-nos.html"><i class="fas fa-info-circle"></i> Sobre Nós</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <header>
+        <div class="header-content">
+            <div class="header-text">
+                <h1>Antecipação de Recebíveis</h1>
+                <p>Adiante seus recebíveis e tenha dinheiro em conta agora mesmo, com as melhores taxas do mercado.</p>
+                <p>Simule sem compromisso e libere seu capital de giro em poucos cliques.</p>
+            </div>
+            <div class="header-image">
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+                    alt="Antecipação de recebíveis">
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="benefits">
+            <div class="benefit-card">
+                <i class="fas fa-rocket"></i>
+                <h3>Liberação Rápida</h3>
+                <p>Dinheiro em conta em até 24 horas após a aprovação da sua solicitação.</p>
+            </div>
+
+            <div class="benefit-card">
+                <i class="fas fa-percentage"></i>
+                <h3>Taxas Competitivas</h3>
+                <p>As melhores taxas do mercado, adaptadas ao seu perfil e volume de recebíveis.</p>
+            </div>
+
+            <div class="benefit-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Segurança Total</h3>
+                <p>Processo 100% digital com certificação bancária e proteção de dados.</p>
+            </div>
+        </div>
+
+        <div class="calculator">
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--text-lighter);">Simule sua Antecipação</h2>
+
+            <div class="calculator-grid">
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="valor-recebivel">Valor do Recebível (R$)</label>
+                        <input type="text" id="valor-recebivel" name="valor-recebivel" inputmode="numeric" min="1000"
+                            step="100" placeholder="R$ 1.000,00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vencimento">Data de Vencimento</label>
+                        <input type="date" id="vencimento" name="vencimento" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo-recebivel">Tipo de Recebível</label>
+                        <select id="tipo-recebivel" name="tipo-recebivel" required>
+                            <option value="">Selecione</option>
+                            <option value="cartao">Cartão de crédito</option>
+                            <option value="boleto">Boletos</option>
+                            <option value="duplicata">Duplicatas</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="calcular">
+                        <i class="fas fa-calculator"></i> Calcular Antecipação
+                    </button>
+                </div>
+
+                <div class="calculator-results">
+                    <h3 style="margin-bottom: 20px; color: var(--secondary-blue); text-align: center;">Resultado da
+                        Simulação</h3>
+
+                    <div class="result-item">
+                        <span>Valor do Recebível:</span>
+                        <span class="result-value" id="result-valor">R$ 0,00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Taxa de Antecipação:</span>
+                        <span class="result-value" id="result-taxa">0%</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Valor da Antecipação:</span>
+                        <span class="result-value" id="result-antecipacao">R$ 0,00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Valor Líquido Creditado:</span>
+                        <span class="result-value" id="result-liquido">R$ 0,00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Data Estimada de Crédito:</span>
+                        <span class="result-value" id="result-data">--/--/----</span>
+                    </div>
+
+                    <button type="button" style="margin-top: 30px; width: 100%;" id="solicitar">
+                        <i class="fas fa-paper-plane"></i> Solicitar Antecipação
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h2>Sobre o Nexus Bank</h2>
+                <p>O banco digital do futuro, oferecendo soluções financeiras premium para clientes exigentes.</p>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Premium, 1000 - São Paulo/SP</p>
+                <p><i class="fas fa-phone"></i> (11) 4002-8922</p>
+                <p><i class="fas fa-envelope"></i> contato@nexusbank.com.br</p>
+            </div>
+
+            <div class="footer-section">
+                <h2>Links Rápidos</h2>
+                <ul class="footer-links">
+                    <li><a href="/home.html"><i class="fas fa-chevron-right"></i> Página Inicial</a></li>
+                    <li><a href="seja-cliente.html"><i class="fas fa-chevron-right"></i> Seja um Nexus</a></li>
+                    <li><a href="sobre-nos.html"><i class="fas fa-chevron-right"></i> Sobre Nós</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h2>Redes Sociais</h2>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; <span id="current-year">2023</span> Nexus Bank. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/scripts.js"></script>
+
+</body>
+
+</html>

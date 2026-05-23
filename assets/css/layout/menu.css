@@ -1,0 +1,82 @@
+/* Menu Lateral */
+.menu-lateral {
+    width: 280px;
+    position: fixed;
+    top: 0;
+    left: -280px;
+    height: 100vh;
+    background-color: var(--bg-darker);
+    padding: 20px;
+    transition: var(--transition);
+    z-index: 1000;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+    border-right: 1px solid rgba(74, 144, 226, 0.1);
+}
+
+.menu-lateral.aberto {
+    left: 0;
+}
+
+.menu-lateral ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 40px;
+}
+
+.menu-lateral li {
+    margin-bottom: 15px;
+    transition: var(--transition);
+}
+
+.menu-lateral a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 6px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.menu-lateral a i {
+    margin-right: 12px;
+    font-size: 1.1rem;
+    color: var(--secondary-blue);
+}
+
+.menu-lateral a:hover {
+    background-color: rgba(74, 144, 226, 0.1);
+    color: var(--secondary-blue);
+    transform: translateX(5px);
+}
+
+.btn-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    color: var(--secondary-blue);
+    background-color: var(--bg-darker);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1001;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-toggle:hover {
+    background-color: var(--primary-blue);
+    color: white;
+    transform: scale(1.05);
+}
+
+body.menu-aberto .btn-toggle {
+    left: 240px;
+    background-color: var(--primary-blue);
+    color: white;
+}

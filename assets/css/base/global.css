@@ -1,0 +1,14 @@
+/* Variáveis Globais */
+
+:root {
+    --bg-dark: #000000;
+    --bg-darker: #121212;
+    --primary-blue: #1a4b8c;
+    --secondary-blue: #4a90e2;
+    --text-light: #e0e0e0;
+    --text-lighter: #f5f5f5;
+    --accent: #2a5ca7;
+    --verde: #4CAF50;
+    --transition: all 0.3s ease;
+}
+
